@@ -1780,6 +1780,7 @@ dependencies = [
  "embassy-usb",
  "embedded-hal 1.0.0",
  "embedded-hal-async",
+ "fixed",
  "heapless 0.9.1",
  "log",
  "serprog",

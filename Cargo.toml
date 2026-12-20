@@ -32,6 +32,7 @@ esp-hal = "1.1"
 esp-println = { version = "0.17", default-features = false }
 esp-rtos = "0.3"
 futures = { version = "0.3.31", default-features = false, features = ["async-await", "cfg-target-has-atomic", "unstable"] }
+fixed = { version = "1.28.0", default-features = false }
 heapless = { version = "0.9.1", features = ["ufmt"] }
 log = "0.4.28"
 panic-probe = { version = "1.0.0", features = ["print-defmt"] }

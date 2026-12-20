@@ -107,7 +107,31 @@ Once the firmware is running on the Raspberry Pi Pico, you can use any terminal 
 
 ### UART Communication
 
-To communicate with the UART peripheral, open the corresponding serial port (e.g., `/dev/ttyACM1` on Linux, `/dev/tty.usbmodemOSFC20243` on macOS) with your terminal program. For now the Baud is fixed at 115200 but can be changed in code. Dynamic reconfiguration is still planned.
+To communicate with the UART peripheral, open the corresponding serial port (e.g., `/dev/ttyACM1` on Linux, `/dev/tty.usbmodemOSFC20243` on macOS) with your terminal program.
+
+The UART baud rate can be selected by the host through the standard USB CDC ACM line coding request, so any standard terminal program or Linux command can configure it. The firmware defaults to 115200 baud until the host selects a different rate, and the PIO UART supports 8N1 framing only.
+
+Since the USB CDC ACM specification has no standard request to query a device's supported baud rates, the supported rates are documented here:
+
+- Standard Linux baud rates from **300** through **4000000** baud are supported:
+  `300, 600, 1200, 1800, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800, 500000, 576000, 921600, 1000000, 1152000, 1500000, 2000000, 2500000, 3000000, 3500000, 4000000`
+- Custom rates via `BOTHER` (e.g. `stty` with a numeric speed) are supported from **239** to **15625000** baud. Rates outside this range are ignored and the previous rate is kept.
+- Standard Linux rates below 300 baud (50, 75, 110, 134, 150, 200) are below the minimum divider-supported rate and are not supported.
+
+On Linux you can check the currently configured rate and set a new one with `stty` or `cu`:
+
+```sh
+# Show the currently active baud rate
+stty -F /dev/ttyACM1 speed
+
+# Set the baud rate (for example 1500000 baud)
+stty -F /dev/ttyACM1 1500000
+
+# Or open the port directly with cu at the desired baud rate
+cu -l /dev/ttyACM1 -s 1500000
+```
+
+The rate can be changed while the port is open (for example from another terminal with `stty` or from your terminal program), and the new rate is applied to both UART TX and RX.
 
 ### Using Flashrom or Flashprog
 

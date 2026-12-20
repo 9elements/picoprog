@@ -18,6 +18,7 @@ embassy-rp = { workspace = true, features = ["unstable-pac", "time-driver", "cri
 embassy-sync = { workspace = true, features = ["defmt"] }
 embassy-time.workspace = true
 embassy-usb = { workspace = true, features = ["max-handler-count-6", "max-interface-count-6", "defmt"] }
+fixed.workspace = true
 heapless = { workspace = true, features = ["portable-atomic-critical-section", "ufmt"] }
 log.workspace = true
 static_cell.workspace = true
